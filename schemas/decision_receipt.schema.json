@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContextGate Decision Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_id",
+    "question",
+    "decision",
+    "reason",
+    "target_urn",
+    "evidence_urns",
+    "state"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^cg-[A-Za-z0-9_-]+$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "enum": [
+        "ALLOW",
+        "BLOCK",
+        "REVIEW"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_urn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_urns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "state": {
+      "const": "verified"
+    }
+  }
+}

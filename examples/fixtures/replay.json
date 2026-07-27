@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "id": "allow",
+      "question": "Can I use this customer-health dashboard for a CFO-facing QBR?",
+      "target_urn": "urn:li:dataset:customer-health-current",
+      "evidence_urns": [
+        "urn:li:dataset:customer-health-current"
+      ],
+      "metadata": {
+        "deprecated": false,
+        "tags": [],
+        "owner": "finance-analytics",
+        "evidence_sufficient": true,
+        "metadata_ambiguous": false
+      }
+    },
+    {
+      "id": "block",
+      "question": "Can I use this customer-health dashboard for a CFO-facing QBR?",
+      "target_urn": "urn:li:dataset:customer-health-deprecated",
+      "evidence_urns": [
+        "urn:li:dataset:customer-health-deprecated"
+      ],
+      "metadata": {
+        "deprecated": true,
+        "tags": [],
+        "owner": "finance-analytics",
+        "evidence_sufficient": true,
+        "metadata_ambiguous": false
+      }
+    },
+    {
+      "id": "review",
+      "question": "Can I use this customer-health dashboard for a CFO-facing QBR?",
+      "target_urn": "urn:li:dataset:customer-health-unowned",
+      "evidence_urns": [
+        "urn:li:dataset:customer-health-unowned"
+      ],
+      "metadata": {
+        "deprecated": false,
+        "tags": [],
+        "owner": null,
+        "evidence_sufficient": true,
+        "metadata_ambiguous": false
+      }
+    }
+  ]
+}
