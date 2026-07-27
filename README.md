@@ -65,6 +65,12 @@ contextgate replay-all examples/fixtures/replay.json
 Use `--output-dir` to select a different receipt directory. The default is
 `.contextgate/`.
 
+## Judge evidence
+
+See [Fixture Replay evidence](docs/evidence/fixture-replay.md) for the tracked
+inputs, expected decisions, representative receipt, read-back result, and exact
+reproduction commands.
+
 ## Current scope
 
 Fixture Replay Mode uses no LLM and no external service. Live DataHub metadata
