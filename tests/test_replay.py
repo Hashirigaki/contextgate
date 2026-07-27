@@ -1,4 +1,4 @@
-import copy
+import json
 from pathlib import Path
 
 import pytest
@@ -81,10 +81,13 @@ def test_read_back_succeeds_when_receipts_match(tmp_path: Path) -> None:
 
 def test_read_back_fails_when_stored_receipt_changes(tmp_path: Path) -> None:
     receipt = replay("allow", tmp_path)
-    changed = copy.deepcopy(receipt)
+    receipt_path = tmp_path / "cg-allow.json"
+    changed = json.loads(receipt_path.read_text(encoding="utf-8"))
     changed["reason"] = "Changed after storage."
+    receipt_path.write_text(json.dumps(changed), encoding="utf-8")
+    stored = FixtureReceiptStore(tmp_path).read(receipt["receipt_id"])
     with pytest.raises(VerificationError):
-        verify_read_back(receipt, changed)
+        verify_read_back(receipt, stored)
 
 
 def test_replay_is_reproducible(tmp_path: Path) -> None:
