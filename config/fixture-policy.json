@@ -1,0 +1,11 @@
+{
+  "blocking_tags": [
+    "do-not-use",
+    "prohibited"
+  ],
+  "precedence": [
+    "BLOCK",
+    "REVIEW",
+    "ALLOW"
+  ]
+}
