@@ -219,3 +219,6 @@ __marimo__/
 
 # ContextGate runtime receipts
 .contextgate/
+
+# Live runtime evidence may contain metadata or secrets.
+docs/evidence/live-datahub-roundtrip.runtime.*
