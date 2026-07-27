@@ -9,6 +9,8 @@ from typing import Any
 
 from jsonschema import validate
 
+from contextgate.adapters import AssetReceiptAdapter
+
 DEFAULT_POLICY_PATH = Path("config/fixture-policy.json")
 DEFAULT_SCHEMA_PATH = Path("schemas/decision_receipt.schema.json")
 DEFAULT_OUTPUT_DIR = Path(".contextgate")
@@ -37,8 +39,33 @@ class FixtureReceiptStore:
         return json.loads(path.read_text(encoding="utf-8"))
 
 
-# TODO: Add a live DataHub store implementing metadata read, receipt mutation,
-# and receipt read-back only after the fixture-backed contract is accepted.
+class FixtureReplayAdapter:
+    """Expose fixture metadata and receipt storage through the shared boundary."""
+
+    def __init__(
+        self, fixture_case: dict[str, Any], output_dir: str | Path
+    ) -> None:
+        self._fixture_case = fixture_case
+        self._store = FixtureReceiptStore(output_dir)
+        self._receipt_ids: dict[str, str] = {}
+
+    def read_asset(self, urn: str) -> dict[str, Any]:
+        if urn != self._fixture_case["target_urn"]:
+            raise ValueError(f"Unknown fixture asset: {urn}")
+        return self._fixture_case["metadata"]
+
+    def write_receipt(self, urn: str, receipt: dict[str, Any]) -> None:
+        if urn != self._fixture_case["target_urn"]:
+            raise ValueError(f"Unknown fixture asset: {urn}")
+        self._store.write(receipt)
+        self._receipt_ids[urn] = receipt["receipt_id"]
+
+    def read_receipt(self, urn: str) -> dict[str, Any]:
+        try:
+            receipt_id = self._receipt_ids[urn]
+        except KeyError as error:
+            raise ValueError(f"No receipt stored for fixture asset: {urn}") from error
+        return self._store.read(receipt_id)
 
 
 def load_json(path: str | Path) -> Any:
@@ -122,13 +149,14 @@ def replay_case(
     except StopIteration as error:
         raise ValueError(f"Unknown fixture case: {case_id}") from error
 
-    decision, reason = classify(fixture_case["metadata"], load_json(policy_path))
+    adapter: AssetReceiptAdapter = FixtureReplayAdapter(fixture_case, output_dir)
+    urn = fixture_case["target_urn"]
+    decision, reason = classify(adapter.read_asset(urn), load_json(policy_path))
     receipt = generate_receipt(fixture_case, decision, reason)
     validate_receipt(receipt, schema_path)
 
-    store = FixtureReceiptStore(output_dir)
-    store.write(receipt)
-    stored_receipt = store.read(receipt["receipt_id"])
+    adapter.write_receipt(urn, receipt)
+    stored_receipt = adapter.read_receipt(urn)
     verify_read_back(receipt, stored_receipt)
     return receipt
 

@@ -71,8 +71,25 @@ See [Fixture Replay evidence](docs/evidence/fixture-replay.md) for the tracked
 inputs, expected decisions, representative receipt, read-back result, and exact
 reproduction commands.
 
+## Live DataHub path — pre-live scaffold
+
+Fixture Replay remains the only verified execution mode. A fail-closed adapter
+boundary now structurally prepares metadata read, receipt write, direct asset
+read-back, and exact receipt verification for one known asset URN. It has been
+tested only with an injected fake client; no concrete SDK or API binding has
+been selected or verified against a DataHub instance.
+
+The future live binding will require `DATAHUB_GMS_URL`, `DATAHUB_TOKEN`,
+`DATAHUB_ASSET_URN`, and an explicit `DATAHUB_MUTATIONS_ENABLED=true`. See
+`.env.example` for placeholders. Configuration is validated before client
+operations, and token values are excluded from configuration representations.
+
+No claim of live DataHub integration or successful live mutation is being made.
+The blank [live round-trip evidence template](docs/evidence/live-datahub-roundtrip.md)
+must be completed only after a real environment and exact binding are available.
+
 ## Current scope
 
-Fixture Replay Mode uses no LLM and no external service. Live DataHub metadata
-reads, receipt mutation, and read-back verification are not implemented.
-`DATAHUB_GMS_URL` and `DATAHUB_TOKEN` are reserved for that future interface.
+Fixture Replay Mode uses no LLM and no external service. The live path has only
+an environment-independent protocol and fake-client verification; concrete
+DataHub calls and real-environment evidence remain intentionally incomplete.
