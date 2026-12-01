@@ -1,5 +1,8 @@
-# contextgate-datahub-agent
-A governed context and decision receipt agent built with DataHub.
+# ContextGate
+
+A Python prototype that applies metadata governance rules and records the evidence behind each decision. The CLI replays fixture cases, returns `ALLOW`, `BLOCK`, or `REVIEW`, and verifies each stored decision receipt by reading it back. The demo runs locally from fixtures.
+
+[Replay a fixture](#cli) · [Decision receipt schema](schemas/decision_receipt.schema.json) · [Reproduction evidence](docs/evidence/fixture-replay.md)
 
 ## Fixture Replay Mode
 
@@ -65,7 +68,7 @@ contextgate replay-all examples/fixtures/replay.json
 Use `--output-dir` to select a different receipt directory. The default is
 `.contextgate/`.
 
-## Judge evidence
+## Reproduction evidence
 
 See [Fixture Replay evidence](docs/evidence/fixture-replay.md) for the tracked
 inputs, expected decisions, representative receipt, read-back result, and exact
