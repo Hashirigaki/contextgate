@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "contextgate-datahub-agent"
 version = "0.1.0"
-description = "A governed context and decision receipt agent built with DataHub."
+description = "A fixture-backed Python CLI for metadata governance decisions and auditable decision receipts."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
